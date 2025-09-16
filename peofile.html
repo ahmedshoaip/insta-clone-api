@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="PodtDitales.html" />
+  </head>
+  <body class="bg-secondary-subtle">
+    <!-- container navbar-->
+    <div class="container d-flex justify-content-center">
+      <div class="col-9">
+        <nav
+          class="navbar navbar-expand-lg bg-body-tertiary shadow p-3 mb-5 bg-body-tertiary rounded"
+        >
+          <div class="container-fluid ">
+            <a class="navbar-brand" href="index.html">Tarmez</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#"
+                    >Home</a
+                  >
+                </li>
+             <li class="nav-item">
+                <a class="nav-link" href="peofile.html"  onclick="profileClicked()" style="cursor: pointer;" >Profile</a>
+                </li>
+              </ul>
+
+              <div class="d-flex justify-content-center" id="ProfileUser">
+                <img
+                  src="img/Poster - Why Learn C++.png"
+                  style="width: 25px; height: 25px"
+                  id="nav-imge-user"
+                  class="rounded-circle"
+                />
+                <p class="ps-2" id="nav-name-user">Name</p>
+              </div>
+
+              <div id="login-dev">
+                <button
+                  type="button"
+                  class="btn btn-outline-success mx-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#Modal"
+                  data-bs-whatever="@mdo"
+                >
+                  Login
+                </button>
+                <!-- rigister -->
+                <button
+                  type="button"
+                  class="btn btn-outline-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#register-Modal"
+                >
+                  Register
+                </button>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-danger mx-2"
+                onclick="logout()"
+                id="logout"
+                data-bs-toggle="modal"
+                data-bs-whatever="@mdo"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- //container navbar// -->
+
+    <!-- ===========login modal==========  -->
+    <div
+      class="modal fade"
+      id="Modal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >User Name:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="user-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  for="message-text"
+                  class="col-form-label"
+                  id="UserPassword"
+                  >Password:</label
+                >
+                <input
+                  class="form-control"
+                  type="password"
+                  id="user-password"
+                  value="123456"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="clickLogin()"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //===========login modal==========  //-->
+
+    <!-- ===========register modal==========  -->
+    <div
+      class="modal fade"
+      id="register-Modal"
+      tabindex="-1"
+      aria-labelledby="register-Modal"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              New register
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >User Name:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="register-user-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  for="message-text"
+                  class="col-form-label"
+                  id="UserPassword"
+                  >Password:</label
+                >
+                <input
+                  class="form-control"
+                  type="password"
+                  id="register-user-password"
+                  value="123456"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label">Name:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="register-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <input type="file" class="form-control" id="image-register" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="rigesterUser()"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //===========register modal==========  //-->
+
+    <!-- ====alert====== -->
+    <div id="showAlertid" class=""></div>
+    <!--// ====alert======/// -->
+    <!-- =======profile User======= -->
+    <div class="container d-flex justify-content-center">
+      <div class="col-9 ">
+        <div class="card shadow p-3 mb-5 rounded d-flex flex-row">
+          <!-- =========container imag========= -->
+          <div class="container-imag d-flex  w-50 mx-3 align-items-center">
+            <div class="image  w-25">
+              <img
+                src="img/Poster - Why Learn C++.png"
+                alt=""
+                style="width: 80%; height: 80%;"
+                class="rounded rounded-circle"
+                id="img-porfile-user"
+              />
+            </div>
+            <div class="name">
+              <p id="name-porfile-user">Lorem.</p>
+              <p id="user-name-porfile-user">Lorem.</p>
+              <p id="email-porfile-user">Lorem@gmail.com.</p>
+            </div>
+          </div>
+          <!-- //=========container imag=========// -->
+
+          <!-- =========container count========= -->
+          <div class="container-count-post  w-50">
+
+            <div class="number-post">
+              <p class="fs-3" id="count_post">13<span class="fs-6 text-secondary ">post</span> </p>
+            </div>
+            
+            <div class="number-comment">
+              <p class="fs-3" id="count_comment">13<span class="fs-6 text-secondary ">comment</span> </p>
+            </div>
+
+
+          </div>
+        </div>
+          <!--// ======container count=======// -->
+
+      </div>
+    </div>
+    <!--// =======profile User======= //-->
+      <div class="container d-flex justify-content-center flex-wrap " >
+                <!-- posts -->
+     <div class="col-9 " id="container-posts-user">
+    </div>
+    <!--// posts// -->
+    </div>
+     <!--// continer posts //-->
+
+<!--========posts======== -->
+
+
+
+<!--// ======posts====== //-->
+    <!--========add button========= -->
+    <button type="button" id="my-button" onclick="obenModelAndCreatPost()">
+      +
+    </button>
+    <!--//==========add button===== //-->
+  </body>
+  <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+  <script src="./node_modules/axios/dist/axios.min.js"></script>
+  <script src="./node_modules/maine.js"></script>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="PodtDitales.html">
+   
+</head>
+<body class="bg-secondary-subtle">
+     <div class="container d-flex justify-content-center ">
+    <div class="col-9">
+                <nav class="navbar navbar-expand-lg bg-body-tertiary  shadow p-3 mb-5 bg-body-tertiary rounded ">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Tarmez</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="#">Profile</a>
+                </li>
+            </ul>
+
+           <div class="d-flex justify-content-center" id="ProfileUser">
+                <img src="img/Poster - Why Learn C++.png"  style="width: 25px; height: 25px;" id="nav-imge-user" class="rounded-circle" >
+                <p class="ps-2" id="nav-name-user">Name</p>
+            </div>
+
+    <div id="login-dev">
+      <button type="button" class="btn btn-outline-success mx-2"  data-bs-toggle="modal" data-bs-target="#Modal" data-bs-whatever="@mdo">Login</button>
+      <!-- rigister -->
+    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal"data-bs-target="#register-Modal">Register</button>
+    </div>
+      <button type="button" class="btn btn-outline-danger mx-2" onclick="logout()" id="logout" data-bs-toggle="modal" data-bs-whatever="@mdo">Logout</button>
+            </div>
+        </div>
+
+        </nav>
+    </div>
+    
+    </div>
+
+    
+<!-- ===========login modal==========  -->
+<div class="modal fade" id="Modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+
+      <div class="modal-header" >
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">User Name:</label>
+            <input type="text" class="form-control" id="user-name" value="yarob">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label" id="UserPassword">Password:</label>
+            <input class="form-control"  type="password" id="user-password" value="123456">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer" >
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="clickLogin()">Login</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- //===========login modal==========  //-->
+
+
+<!-- ===========register modal==========  -->
+<div class="modal fade" id="register-Modal" tabindex="-1" aria-labelledby="register-Modal" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+
+      <div class="modal-header" >
+        <h1 class="modal-title fs-5" id="exampleModalLabel">New register</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">User Name:</label>
+            <input type="text" class="form-control" id="register-user-name" value="yarob">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label" id="UserPassword">Password:</label>
+            <input class="form-control"  type="password" id="register-user-password" value="123456">
+          </div>
+             <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Name:</label>
+            <input type="text" class="form-control" id="register-name" value="yarob">
+          </div>
+           <div class="mb-3">
+            <input type="file" class="form-control" id="image-register"  >
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer" >
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary"  onclick="rigesterUser()">Register</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+<!-- //===========register modal==========  //-->
+
+   <!-- ====alert====== -->
+  <div id="showAlertid" class=""></div>
+   <!--// ====alert======/// -->
+
+<!-- show name user -->
+ <div class="container d-flex justify-content-center">
+ <div class="col-9">
+   <h1 id="postData">Ahmed shoaip</h1>
+ </div>
+ </div>
+
+       
+<!-- container posts -->
+<div class="container d-flex justify-content-center flex-wrap " >
+    <!-- posts -->
+     <div class="col-9 " id="post">
+        <div class="card" onclick="showUserData()">
+       <div class="card-header" id="posts">
+           <img src="${author.profile_image}" alt=""  class="rounded-circle border border-1" style="width: 20px;">
+
+           <b id="userName">${author.name}</b>
+       </div>
+   
+   
+       <div class="card-body" id="postsPody">
+       <img src="${tagImg}" class="w-100" alt="">
+       <h6 class="text-secondary">${post[index].created_at}</h6>
+       <h4>${titles}</h4>
+       <p>${post[index].body}</p>
+        </div>
+
+        
+       <p>${post[index].comments_count} comment
+       
+       </p>
+
+
+       <div class="card-comments bg-light" id="container-comments">
+          <!-- <div class="profile-comment">
+  <img src="img/Poster - Why Learn C++.png" class="rounded-circle" style="width: 30px; height: 30px;" alt="">
+  <b>Ahmed</b>
+          </div>
+          <div class="body-comment">
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta, eveniet.</p>
+          </div> -->
+ 
+          <!-- <div class="input-group flex-nowrap">
+  <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping" id="add-commnet">
+  <button type="button" class="btn btn-outline-info" click="createCommnet()" >Send</button>
+ </div> -->
+       </div>
+      </div>
+       <!--// posts// -->
+      </div>
+
+</div>
+<!--/ container posts /-->
+
+
+    
+</body>
+<script src="./node_modules/axios/dist/axios.min.js"></script>
+<script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+<script src="./node_modules/maine.js"></script>
+<script>
+  let getId=new URLSearchParams(window.location.search)
+  let id= getId.get("PostId")
+  console.log(id);
+  getPost(id)
+   function getPost(id){
+    console.log(id);
+    
+  axios.get(`https://tarmeezacademy.com/api/v1/posts/22`)
+  .then(function (response) {
+    // handle success
+    let getPost=response.data.data
+    let getAuthor=response.data.data.author
+    document.getElementById("postData").innerHTML=getAuthor.name
+    // console.log(getPost);
+    let contentComment=''
+for(let i=0; i<getPost.comments.length;i++){
+  // console.log(getPost.comments[i]);
+  contentComment+=`
+   <div class="profile-comment">
+  <img src="${getPost.comments[i].image}" class="rounded-circle" style="width: 30px; height: 30px;" alt="">
+  <b>${getPost.comments[i].author.name}</b>
+          </div>
+          <div class="body-comment">
+            <p>${getPost.comments[i].body}.</p>
+          </div>
+  `
+ 
+  
+}
+
+
+    let content=`      
+   <div class="card" onclick="showUserData(${getAuthor.id})" >
+       <div class="card-header" id="posts" >
+           <img src="${getAuthor.profile_image}" alt=""  class="rounded-circle border border-1" style="width: 20px;">
+
+           <b id="userName">${getAuthor.name}</b>
+       </div>
+   
+   
+       <div class="card-body" id="postsPody">
+   
+       <img src="${getPost.image}" class="w-100" alt="">
+       <h6 class="text-secondary">${getPost.created_at}</h6>
+       <h4></h4>
+       <p>${getPost.body}</p>
+        </div>
+       <p>${getPost.comments_count} comment
+       
+       </p>
+    
+       </div>
+
+        <div class="card-comments bg-light" id="container-comments">
+        ${contentComment}
+             <div class="input-group flex-nowrap" id="div-input-comment-${id}">
+  <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping" id="add-commnet">
+  <button type="button" class="btn btn-outline-info" onclick="createCommnet()" >Send</button>
+ </div>
+       </div>
+       <!--// posts// -->
+               </div>`;
+               
+               document.getElementById("post").innerHTML=content
+               let token = localStorage.getItem("token");
+if (!token) {
+   document.getElementById(`div-input-comment-${id}`).style.display = "none";
+}
+
+    
+   })
+
+}
+
+
+// createCommnet
+function createCommnet(){
+
+  let addComment=document.getElementById("add-commnet").value
+
+  let token=localStorage.getItem("token")
+  let prams={
+      "body": addComment
+  }
+let header={
+  "Accept":'application/json',
+  "Authorization":`Bearer ${token}`
+}
+axios.post(`https://tarmeezacademy.com/api/v1/posts/22/comments`,prams,{
+  headers:header
+})
+  .then(function (response) {
+ getPost()
+    
+  }).catch((error)=>{
+    let errorMessage=error.message    
+showAlert(error.message,"danger")
+  })
+  
+}
+
+
+</script>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="PodtDitales.html" />
+  </head>
+  <body class="bg-secondary-subtle">
+    <!-- container navbar-->
+    <div class="container d-flex justify-content-center">
+      <div class="col-9">
+        <nav
+          class="navbar navbar-expand-lg bg-body-tertiary shadow p-3 mb-5 bg-body-tertiary rounded"
+        >
+          <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Tarmez</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#"
+                    >Home</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="peofile.html"
+                    onclick="profileClicked()"
+                    style="cursor: pointer"
+                    >Profile</a
+                  >
+                </li>
+              </ul>
+
+              <div class="d-flex justify-content-center" id="ProfileUser">
+                <img
+                  src="img/Poster - Why Learn C++.png"
+                  style="width: 25px; height: 25px"
+                  id="nav-imge-user"
+                  class="rounded-circle"
+                />
+                <p class="ps-2" id="nav-name-user">Name</p>
+              </div>
+
+              <div id="login-dev">
+                <button
+                  type="button"
+                  class="btn btn-outline-success mx-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#Modal"
+                  data-bs-whatever="@mdo"
+                >
+                  Login
+                </button>
+                <!-- rigister -->
+                <button
+                  type="button"
+                  class="btn btn-outline-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#register-Modal"
+                >
+                  Register
+                </button>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-danger mx-2"
+                onclick="logout()"
+                id="logout"
+                data-bs-toggle="modal"
+                data-bs-whatever="@mdo"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- //container navbar// -->
+    <!-- =======loder========= -->
+    <div id="loader"
+      class="position-fixed start-0 end-0 m-auto d-flex justify-content-center z-3 bg-secondary"
+      style="height: 100px; width: 100px; border-radius: 20px"
+    >
+      <div class="lds-roller">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    <!--// =======loder=======// -->
+
+    <!-- ===========login modal==========  -->
+    <div
+      class="modal fade"
+      id="Modal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >User Name:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="user-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  for="message-text"
+                  class="col-form-label"
+                  id="UserPassword"
+                  >Password:</label
+                >
+                <input
+                  class="form-control"
+                  type="password"
+                  id="user-password"
+                  value="123456"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="clickLogin()"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //===========login modal==========  //-->
+
+    <!-- ===========register modal==========  -->
+    <div
+      class="modal fade"
+      id="register-Modal"
+      tabindex="-1"
+      aria-labelledby="register-Modal"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              New register
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >User Name:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="register-user-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  for="message-text"
+                  class="col-form-label"
+                  id="UserPassword"
+                  >Password:</label
+                >
+                <input
+                  class="form-control"
+                  type="password"
+                  id="register-user-password"
+                  value="123456"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label">Name:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="register-name"
+                  value="yarob"
+                />
+              </div>
+              <div class="mb-3">
+                <input type="file" class="form-control" id="image-register" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="rigesterUser()"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //===========register modal==========  //-->
+
+    <!-- ====alert====== -->
+    <div id="showAlertid" class=""></div>
+    <!--// ====alert======/// -->
+    <!-- continer posts -->
+    <div class="container d-flex justify-content-center flex-wrap">
+      <!-- posts -->
+      <div class="col-9" id="container">
+        <!--// posts// -->
+      </div>
+    </div>
+    <!--// continer posts //-->
+
+    <!-- ======add button===== -->
+    <button type="button" id="my-button" onclick="obenModelAndCreatPost()">
+      +
+    </button>
+    <!--// ======add button===== //-->
+    <!--========= moddal body to add post========= -->
+    <div
+      class="modal fade"
+      id="Modal-add-post"
+      tabindex="-1"
+      aria-labelledby="Modal-add-post"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="post-model-title">Add New Post</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >Title:</label
+                >
+                <input type="text" class="form-control" id="title-post" />
+                <input type="hidden" value="" id="idPost" />
+              </div>
+              <div class="mb-3">
+                <textarea
+                  type="text"
+                  class="form-control"
+                  id="body-post"
+                  style="resize: none; height: 100px"
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <input type="file" class="form-control" id="image-post" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-creat"
+              onclick="creatNewPost()"
+            >
+              Create
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--//========= moddal body to add post========= //-->
+    <!-- =========moddel for delete post======== -->
+    <div
+      class="modal fade"
+      id="Modal-delete-post"
+      tabindex="-1"
+      aria-labelledby="Modal-delete-post"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="post-model-title">
+              are you sure delete this post
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body"></div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="confirmDelet()"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--// =========moddel for delete post======== //-->
+  </body>
+  <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+  <script src="./node_modules/axios/dist/axios.min.js"></script>
+  <script src="./node_modules/maine.js"></script>
+</html>
